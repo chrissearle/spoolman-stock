@@ -15,21 +15,21 @@ class CsvTest :
                 val result = emptyList<LocationLabel>().toCsv().asLines()
 
                 result.size shouldBe 1
-                result[0] shouldBe "\"Location\",\"Link\""
+                result[0] shouldBe """"Location","Link""""
             }
 
             test("location without link produces empty link field") {
                 val result = listOf(LocationLabel("Drawer A")).toCsv().asLines()
 
                 result.size shouldBe 2
-                result[1] shouldBe "\"Drawer A\",\"\""
+                result[1] shouldBe """"Drawer A","""""
             }
 
             test("location with link includes link value") {
                 val result = listOf(LocationLabel("Drawer A", "https://example.com")).toCsv().asLines()
 
                 result.size shouldBe 2
-                result[1] shouldBe "\"Drawer A\",\"https://example.com\""
+                result[1] shouldBe """"Drawer A","https://example.com""""
             }
 
             test("multiple locations produce multiple rows") {
@@ -43,12 +43,14 @@ class CsvTest :
                 val result = labels.toCsv().asLines()
 
                 result.size shouldBe 4
-                result[0] shouldBe "\"Location\",\"Link\""
-                result[1] shouldBe "\"Drawer A\",\"https://a.example.com\""
-                result[2] shouldBe "\"Drawer B\",\"\""
-                result[3] shouldBe "\"Shelf C\",\"https://c.example.com\""
+                result[0] shouldBe """"Location","Link""""
+                result[1] shouldBe """"Drawer A","https://a.example.com""""
+                result[2] shouldBe """"Drawer B","""""
+                result[3] shouldBe """"Shelf C","https://c.example.com""""
             }
 
+            // Expected value contains `"""`, which would terminate a raw string
+            @Suppress("StringShouldBeRawString")
             test("location name containing quotes is escaped") {
                 val result = listOf(LocationLabel("Say \"hello\"")).toCsv().asLines()
 
@@ -58,7 +60,7 @@ class CsvTest :
             test("location name containing commas is quoted") {
                 val result = listOf(LocationLabel("Drawer, Top")).toCsv().asLines()
 
-                result[1] shouldBe "\"Drawer, Top\",\"\""
+                result[1] shouldBe """"Drawer, Top","""""
             }
 
             test("output uses CRLF line endings") {
@@ -91,21 +93,21 @@ class CsvTest :
                 val result = emptyList<Spool>().toCsv("https://host/spool/").asLines()
 
                 result.size shouldBe 1
-                result[0] shouldBe "\"ID\",\"Name\",\"Material\",\"Vendor\",\"Link\""
+                result[0] shouldBe """"ID","Name","Material","Vendor","Link""""
             }
 
             test("spool with no optional fields produces empty name, material, vendor") {
                 val result = listOf(minimalSpool).toCsv("https://host/spool/").asLines()
 
                 result.size shouldBe 2
-                result[1] shouldBe "\"1\",\"\",\"\",\"\",\"https://host/spool/1\""
+                result[1] shouldBe """"1","","","","https://host/spool/1""""
             }
 
             test("spool with all fields populates every column") {
                 val result = listOf(fullSpool).toCsv("https://host/spool/").asLines()
 
                 result.size shouldBe 2
-                result[1] shouldBe "\"42\",\"PLA Basic\",\"PLA\",\"Bambu\",\"https://host/spool/42\""
+                result[1] shouldBe """"42","PLA Basic","PLA","Bambu","https://host/spool/42""""
             }
 
             test("link column concatenates prefix and spool id") {
@@ -120,9 +122,9 @@ class CsvTest :
                 val result = spools.toCsv("p/").asLines()
 
                 result.size shouldBe 3
-                result[0] shouldBe "\"ID\",\"Name\",\"Material\",\"Vendor\",\"Link\""
-                result[1] shouldBe "\"1\",\"\",\"\",\"\",\"p/1\""
-                result[2] shouldBe "\"42\",\"PLA Basic\",\"PLA\",\"Bambu\",\"p/42\""
+                result[0] shouldBe """"ID","Name","Material","Vendor","Link""""
+                result[1] shouldBe """"1","","","","p/1""""
+                result[2] shouldBe """"42","PLA Basic","PLA","Bambu","p/42""""
             }
 
             test("filament name containing quotes is escaped") {
@@ -130,7 +132,7 @@ class CsvTest :
 
                 val result = listOf(spool).toCsv("p/").asLines()
 
-                result[1].contains("\"My \"\"Special\"\" PLA\"") shouldBe true
+                result[1].contains(""""My ""Special"" PLA"""") shouldBe true
             }
 
             test("output uses CRLF line endings") {
