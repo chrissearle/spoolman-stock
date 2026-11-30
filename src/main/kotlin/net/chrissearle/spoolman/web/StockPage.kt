@@ -2,10 +2,7 @@ package net.chrissearle.spoolman.web
 
 import kotlinx.html.BODY
 import kotlinx.html.DIV
-import kotlinx.html.HTML
 import kotlinx.html.a
-import kotlinx.html.body
-import kotlinx.html.classes
 import kotlinx.html.div
 import kotlinx.html.h5
 import kotlinx.html.h6

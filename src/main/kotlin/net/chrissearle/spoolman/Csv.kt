@@ -3,7 +3,9 @@ package net.chrissearle.spoolman
 import net.chrissearle.spoolman.model.LocationLabel
 import net.chrissearle.spoolman.model.Spool
 
-private fun String.toCsv() = "\"${replace("\"", "\"\"")}\""
+private const val QUOTE = "\""
+
+private fun String.toCsv() = QUOTE + replace(QUOTE, QUOTE + QUOTE) + QUOTE
 
 private fun List<String>.toCsv() = joinToString(",") { it.toCsv() } + "\r\n"
 
