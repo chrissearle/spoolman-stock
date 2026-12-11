@@ -1,6 +1,6 @@
 [versions]
 arrow = "2.3.0.1"
-cohort = "2.9.12"
+cohort = "2.9.13"
 dependency_analysis = "3.21.0"
 detekt = "2.0.0-alpha.8"
 gradle_versions_filter = "0.1.16"
